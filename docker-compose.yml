@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  puppeteer:
+    build: .
+    container_name: puppeteer-screenshot
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      - NODE_ENV=production
+      - AUTH_USERNAME=${AUTH_USERNAME}
+      - AUTH_PASSWORD=${AUTH_PASSWORD}
+      - PORT=3000
+    restart: unless-stopped
+    volumes:
+      - ./screenshots:/app/screenshots
+    cap_add:
+      - SYS_ADMIN
+    shm_size: 2gb
+    networks:
+      - puppeteer-network
+
+networks:
+  puppeteer-network:
+    driver: bridge
